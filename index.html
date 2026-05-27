@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER SCORES — Fantasy & Orchestral Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@400&family=Raleway:ital,wght@0,200;0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f9f7f4;
+  --surface:#eee9df;
+  --navy:#1a2744;
+  --navy-dim:#2e4070;
+  --gold:#b8860b;
+  --gold-light:#e8c96a;
+  --gold-pale:#f5edd8;
+  --white:#fdfcfa;
+  --muted:#6b7a90;
+  --text:#1a2744;
+  --border:rgba(26,39,68,0.1);
+  --border-gold:rgba(184,134,11,0.2);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Raleway',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;transition:background 0.4s,border-color 0.4s,box-shadow 0.4s;border-bottom:0.5px solid transparent}
+nav.scrolled{background:rgba(249,247,244,0.95);backdrop-filter:blur(12px);border-color:var(--border);box-shadow:0 1px 24px rgba(26,39,68,0.06)}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:12px;letter-spacing:0.12em;color:var(--gold);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--navy)}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4rem 6rem;position:relative;overflow:hidden;background:var(--bg)}
+.hero-grid-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-grid-lines svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.045}
+.hero-tag{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(3.5rem,8vw,8.5rem);font-weight:400;line-height:0.93;letter-spacing:0.03em;margin-bottom:2.5rem;opacity:0;animation:fadeUp 1s 0.5s forwards;color:var(--navy)}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-sub{max-width:460px;font-size:14px;color:var(--muted);font-weight:300;line-height:2;margin-bottom:3rem;letter-spacing:0.04em;opacity:0;animation:fadeUp 1s 0.7s forwards}
+.hero-cta{display:flex;gap:1.8rem;align-items:center;opacity:0;animation:fadeUp 1s 0.9s forwards}
+.btn-primary{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--white);background:var(--navy);border:none;padding:1rem 2.4rem;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity 0.2s,transform 0.2s}
+.btn-primary:hover{opacity:0.82;transform:translateY(-1px)}
+.btn-outline{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--navy);border:0.5px solid var(--navy);padding:1rem 2rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s,color 0.2s}
+.btn-outline:hover{background:var(--navy);color:var(--white)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.rune-divider{display:flex;align-items:center;padding:0 4rem;overflow:hidden}
+.rune-divider::before,.rune-divider::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.rune-center{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.35em;color:var(--gold);white-space:nowrap;padding:1.2rem 1.4rem}
+
+.ticker-wrap{border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);overflow:hidden;padding:0.75rem 0;background:var(--surface)}
+.ticker{display:flex;gap:0;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker span{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.25em;color:var(--muted);padding:0 3rem}
+.ticker span.sep{color:var(--border-gold);font-size:8px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{position:relative;z-index:1}
+.section-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+
+/* ── PLAYER ── */
+#player-section{padding:7rem 4rem;background:var(--navy)}
+#player-section .section-label{color:var(--gold-light)}
+#player-section h2{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;letter-spacing:0.05em;line-height:1.15;margin-bottom:3rem;color:var(--white)}
+#player-section h2 em{font-style:italic;color:var(--gold-light)}
+.tracks{display:flex;flex-direction:column;gap:0;border-top:0.5px solid rgba(255,255,255,0.1)}
+.track{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:1.5rem;padding:1.4rem 0;border-bottom:0.5px solid rgba(255,255,255,0.08);cursor:pointer;transition:background 0.2s}
+.track:hover{background:rgba(255,255,255,0.03)}
+.track.active{background:rgba(184,134,11,0.08)}
+.track-btn{width:40px;height:40px;border-radius:50%;border:0.5px solid rgba(255,255,255,0.2);background:transparent;color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s,background 0.2s;font-size:14px}
+.track.active .track-btn,.track-btn:hover{border-color:var(--gold-light);background:rgba(184,134,11,0.15)}
+.track-info{min-width:0}
+.track-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:400;letter-spacing:0.06em;color:var(--white);margin-bottom:0.2rem}
+.track-credit{font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.35)}
+.track-dur{font-family:'Raleway',monospace;font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.1em;white-space:nowrap}
+.player-bar{margin-top:2.5rem;padding-top:2rem;border-top:0.5px solid rgba(255,255,255,0.1)}
+.player-now{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.3em;color:var(--gold-light);margin-bottom:0.8rem}
+.progress-wrap{position:relative;height:3px;background:rgba(255,255,255,0.12);cursor:pointer;border-radius:2px}
+.progress-fill{height:100%;background:var(--gold-light);border-radius:2px;width:0%;transition:width 0.1s linear;pointer-events:none}
+.progress-thumb{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--gold-light);transform:translate(-50%,-50%);pointer-events:none;transition:left 0.1s linear}
+.player-times{display:flex;justify-content:space-between;margin-top:0.5rem;font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.1em}
+
+#services{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.services-left h2{font-family:'Cinzel',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;line-height:1.15;letter-spacing:0.05em;margin-bottom:1.5rem;color:var(--navy)}
+.services-left p{font-size:14px;color:var(--muted);max-width:380px;line-height:2;letter-spacing:0.03em}
+.services-right{display:flex;flex-direction:column}
+.service-item{border-top:0.5px solid var(--border);padding:2rem 0;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:1.5rem}
+.service-item:last-child{border-bottom:0.5px solid var(--border)}
+.service-num{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;color:var(--gold);padding-top:4px}
+.service-info h3{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:400;letter-spacing:0.08em;margin-bottom:0.4rem;color:var(--navy)}
+.service-info p{font-size:13px;color:var(--muted);line-height:1.8;letter-spacing:0.02em}
+.service-arrow{color:var(--border);font-size:16px;padding-top:4px;transition:color 0.2s,transform 0.2s}
+.service-item:hover .service-arrow{color:var(--gold);transform:translateX(4px)}
+
+#genres{padding:8rem 4rem;background:var(--surface);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+#genres h2{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:400;letter-spacing:0.06em;margin-bottom:3.5rem;max-width:540px;line-height:1.2;color:var(--navy)}
+.genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:1px;background:rgba(26,39,68,0.08);border:0.5px solid var(--border)}
+.genre-cell{background:var(--surface);padding:1.6rem 1.4rem;cursor:default;transition:background 0.25s;position:relative;overflow:hidden}
+.genre-cell:hover{background:var(--gold-pale)}
+.genre-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s}
+.genre-cell:hover::after{transform:scaleX(1)}
+.genre-glyph{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.3em;color:var(--gold);margin-bottom:0.6rem;display:block}
+.genre-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:400;letter-spacing:0.06em;display:block;margin-bottom:0.25rem;color:var(--navy)}
+.genre-tag{font-size:10px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase}
+
+#about{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+#about h2{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:400;letter-spacing:0.05em;line-height:1.2;margin-bottom:1.8rem;color:var(--navy)}
+#about p{font-size:14px;color:var(--muted);line-height:2;margin-bottom:1rem;letter-spacing:0.03em}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-left:0.5px solid var(--border-gold);padding-left:3rem}
+.stat{display:flex;flex-direction:column;gap:0.3rem}
+.stat-num{font-family:'Cinzel',serif;font-size:2.8rem;font-weight:400;line-height:1;color:var(--gold)}
+.stat-label{font-size:10px;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase;font-family:'Cinzel',serif}
+
+#contact{padding:8rem 4rem;background:var(--surface);border-top:0.5px solid var(--border);text-align:center}
+#contact h2{font-family:'Cinzel',serif;font-size:clamp(2.5rem,5.5vw,5rem);font-weight:400;line-height:1;letter-spacing:0.06em;margin-bottom:1.5rem;color:var(--navy)}
+#contact h2 em{font-style:italic;color:var(--gold)}
+#contact p{font-size:13px;color:var(--muted);margin-bottom:3rem;letter-spacing:0.08em}
+.contact-form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;background:var(--white);border:0.5px solid var(--border);color:var(--text);padding:0.9rem 1rem;font-family:'Raleway',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color 0.2s;-webkit-appearance:none;letter-spacing:0.05em}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted)}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--navy)}
+.contact-form select{color:var(--muted)}
+.contact-form textarea{resize:vertical;min-height:120px}
+.form-submit{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--white);background:var(--navy);border:none;padding:1rem 2rem;cursor:pointer;transition:opacity 0.2s,transform 0.2s;margin-top:0.5rem}
+.form-submit:hover{opacity:0.82;transform:translateY(-1px)}
+
+footer{padding:2rem 4rem;border-top:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
+footer p{font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.22em;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s,transform 0.9s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem}.nav-links{display:none}
+  #hero{padding:0 1.5rem 4rem}
+  #services,#about{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem}
+  #genres,#contact,#player-section{padding:5rem 1.5rem}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}
+  .stats-grid{border-left:none;padding-left:0;border-top:0.5px solid var(--border-gold);padding-top:2rem}
+  .form-row{grid-template-columns:1fr}
+  .rune-divider{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#">Aether Scores</a>
+  <ul class="nav-links">
+    <li><a href="#player-section">Music</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#genres">Catalogue</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Commission</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid-lines">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 80 0 L 0 0 0 80" fill="none" stroke="#1a2744" stroke-width="0.5"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#grid)"/>
+      <circle cx="900" cy="300" r="320" fill="none" stroke="#b8860b" stroke-width="0.5"/>
+      <circle cx="900" cy="300" r="220" fill="none" stroke="#b8860b" stroke-width="0.3"/>
+      <circle cx="900" cy="300" r="120" fill="none" stroke="#b8860b" stroke-width="0.2"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2">
+    <p class="hero-tag">Fantasy · Orchestral · Sync Licensing</p>
+    <h1 class="hero-title">Born of<br><em>ancient</em><br>worlds.</h1>
+    <p class="hero-sub">Epic orchestral scores and sync-ready compositions for fantasy, adventure, and worlds beyond imagination — crafted for film, television, and interactive media.</p>
+    <div class="hero-cta">
+      <a href="#player-section" class="btn-primary">Listen Now</a>
+      <a href="#contact" class="btn-outline">Commission a Score →</a>
+    </div>
+  </div>
+</section>
+
+<div class="rune-divider"><span class="rune-center">✦ &nbsp; Orchestral Sync Licensing &nbsp; ✦</span></div>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Epic Fantasy</span><span class="sep">◆</span><span>High Adventure</span><span class="sep">◆</span><span>Ancient Mythology</span><span class="sep">◆</span><span>Battle Themes</span><span class="sep">◆</span><span>Sacred &amp; Ethereal</span><span class="sep">◆</span><span>Dark Fantasy</span><span class="sep">◆</span><span>Game Scores</span><span class="sep">◆</span><span>Trailer Music</span><span class="sep">◆</span>
+    <span>Epic Fantasy</span><span class="sep">◆</span><span>High Adventure</span><span class="sep">◆</span><span>Ancient Mythology</span><span class="sep">◆</span><span>Battle Themes</span><span class="sep">◆</span><span>Sacred &amp; Ethereal</span><span class="sep">◆</span><span>Dark Fantasy</span><span class="sep">◆</span><span>Game Scores</span><span class="sep">◆</span><span>Trailer Music</span><span class="sep">◆</span>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<section id="player-section">
+  <div class="reveal">
+    <p class="section-label">Featured Themes</p>
+    <h2>Hear the <em>worlds</em> we build.</h2>
+    <div class="tracks" id="trackList"></div>
+    <div class="player-bar">
+      <div class="player-now" id="nowPlaying">Select a track above</div>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb" style="left:0%"></div>
+      </div>
+      <div class="player-times"><span id="timeNow">0:00</span><span id="timeTot">0:00</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="services-left reveal">
+    <p class="section-label">What We Offer</p>
+    <h2>Music forged for the extraordinary.</h2>
+    <p>From sweeping sync licences to fully bespoke orchestral commissions, every composition is built to transport — emotionally expansive, dramatically precise, and ready for picture.</p>
+  </div>
+  <div class="services-right reveal">
+    <div class="service-item"><span class="service-num">I</span><div class="service-info"><h3>Sync Licensing</h3><p>Catalogue-ready orchestral and fantasy tracks cleared for film, TV, streaming, advertising, and digital media.</p></div><span class="service-arrow">→</span></div>
+    <div class="service-item"><span class="service-num">II</span><div class="service-info"><h3>Original Score</h3><p>Full bespoke composition — from initial themes to complete orchestration — tailored to your narrative arc.</p></div><span class="service-arrow">→</span></div>
+    <div class="service-item"><span class="service-num">III</span><div class="service-info"><h3>Game &amp; Adaptive Music</h3><p>Layered, loop-ready scores for video games, interactive media, and adaptive audio systems.</p></div><span class="service-arrow">→</span></div>
+    <div class="service-item"><span class="service-num">IV</span><div class="service-info"><h3>Trailer &amp; Epic Promo</h3><p>High-impact orchestral pieces engineered to command attention — built for trailers, teasers, and brand epics.</p></div><span class="service-arrow">→</span></div>
+  </div>
+</section>
+
+<section id="genres">
+  <div class="reveal">
+    <p class="section-label">Catalogue Worlds</p>
+    <h2>Every realm has its own resonance.</h2>
+  </div>
+  <div class="genre-grid reveal">
+    <div class="genre-cell"><span class="genre-glyph">✦ I</span><span class="genre-name">Epic Fantasy</span><span class="genre-tag">Grand · Heroic</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ II</span><span class="genre-name">Dark Fantasy</span><span class="genre-tag">Ominous · Ancient</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ III</span><span class="genre-name">High Adventure</span><span class="genre-tag">Momentum · Triumph</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ IV</span><span class="genre-name">Sacred &amp; Choral</span><span class="genre-tag">Divine · Ethereal</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ V</span><span class="genre-name">Battle &amp; War</span><span class="genre-tag">Fierce · Relentless</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ VI</span><span class="genre-name">Myth &amp; Legend</span><span class="genre-tag">Ancient · Timeless</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ VII</span><span class="genre-name">Nature &amp; Wild</span><span class="genre-tag">Organic · Vast</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ VIII</span><span class="genre-name">Mystery &amp; Magic</span><span class="genre-tag">Arcane · Tense</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ IX</span><span class="genre-name">Sorrow &amp; Loss</span><span class="genre-tag">Emotional · Tender</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ X</span><span class="genre-name">Victory</span><span class="genre-tag">Soaring · Cathartic</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ XI</span><span class="genre-name">The Unknown</span><span class="genre-tag">Eerie · Unsettling</span></div>
+    <div class="genre-cell"><span class="genre-glyph">✦ XII</span><span class="genre-name">Otherworldly</span><span class="genre-tag">Sci-fi · Celestial</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">The Composer</p>
+    <h2>Orchestral craft at the heart of every score.</h2>
+    <p>We are a boutique orchestral composition and licensing house with a singular focus: music that lives and breathes within the world it was made for. Each piece is composed from the ground up — no template libraries, no filler.</p>
+    <p>We work directly with music supervisors, directors, game studios, and advertising agencies worldwide, moving with creative precision on every brief we accept.</p>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Tracks Licensed</span></div>
+    <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Productions Scored</span></div>
+    <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Years Composing</span></div>
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Global Clients</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Commission</p>
+    <h2>Let us score<br>your <em>legend.</em></h2>
+    <p>Submit your brief below — we respond within 24 hours.</p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+      </div>
+      <input type="text" placeholder="Production / Studio / Company">
+      <select>
+        <option value="" disabled selected>Project Type</option>
+        <option>Sync Licence — Existing Track</option>
+        <option>Original Orchestral Score</option>
+        <option>Game / Adaptive Music</option>
+        <option>Trailer / Epic Promo</option>
+        <option>Other</option>
+      </select>
+      <textarea placeholder="Tell us about your project — world, tone, timeline, references, budget…"></textarea>
+      <button type="submit" class="form-submit">Send Your Brief →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aether Scores — All Rights Reserved</p>
+  <p>Fantasy · Orchestral · Sync</p>
+</footer>
+
+<script>
+const TRACKS=[
+  {name:"The Sky We Share",credit:"prod. carian · neuroticdidithat",file:"The_Sky_We_Share__prodbycarian__neuroticdidthat.mp3"},
+  {name:"Gaia Theme",credit:"prod. carian · neuroticdidithat",file:"Gaia_Theme__prodbycarian__neuroticdidthat.mp3"},
+  {name:"Gaia's Final Pulse",credit:"prod. carian · neuroticdidithat",file:"Gaia_s_Final_Pulse__prodbycarian__neuroticdidthat.mp3"}
+];
+
+let audio=null,currentIdx=-1;
+
+function fmt(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec}
+
+function buildTracks(){
+  const list=document.getElementById('trackList');
+  TRACKS.forEach((t,i)=>{
+    const row=document.createElement('div');
+    row.className='track';row.id='track-'+i;
+    row.innerHTML=`<button class="track-btn" onclick="playTrack(${i})" aria-label="Play ${t.name}">&#9654;</button><div class="track-info"><div class="track-name">${t.name}</div><div class="track-credit">${t.credit}</div></div><div class="track-dur" id="dur-${i}">—</div>`;
+    row.addEventListener('click',e=>{if(!e.target.closest('button'))playTrack(i)});
+    list.appendChild(row);
+    const tmp=new Audio(t.file);
+    tmp.addEventListener('loadedmetadata',()=>{document.getElementById('dur-'+i).textContent=fmt(tmp.duration)});
+  });
+}
+
+function playTrack(i){
+  if(audio){audio.pause();audio.src=''}
+  document.querySelectorAll('.track').forEach((r,j)=>{
+    r.classList.toggle('active',j===i);
+    r.querySelector('.track-btn').innerHTML=j===i?'&#9646;&#9646;':'&#9654;';
+  });
+  currentIdx=i;
+  document.getElementById('nowPlaying').textContent=TRACKS[i].name;
+  audio=new Audio(TRACKS[i].file);
+  audio.addEventListener('timeupdate',updateBar);
+  audio.addEventListener('ended',()=>{
+    document.getElementById('track-'+i).classList.remove('active');
+    document.getElementById('track-'+i).querySelector('.track-btn').innerHTML='&#9654;';
+    document.getElementById('progressFill').style.width='0%';
+    document.getElementById('progressThumb').style.left='0%';
+    document.getElementById('timeNow').textContent='0:00';
+    document.getElementById('nowPlaying').textContent='Select a track above';
+    currentIdx=-1;
+  });
+  audio.play();
+}
+
+function updateBar(){
+  if(!audio||!audio.duration)return;
+  const pct=(audio.currentTime/audio.duration*100).toFixed(2)+'%';
+  document.getElementById('progressFill').style.width=pct;
+  document.getElementById('progressThumb').style.left=pct;
+  document.getElementById('timeNow').textContent=fmt(audio.currentTime);
+  document.getElementById('timeTot').textContent=fmt(audio.duration);
+}
+
+document.getElementById('progressWrap').addEventListener('click',e=>{
+  if(!audio)return;
+  const r=e.currentTarget.getBoundingClientRect();
+  audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
+});
+
+buildTracks();
+
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60)});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Brief Received ✦';
+  btn.style.background='#1a4d3a';
+  setTimeout(()=>{btn.textContent='Send Your Brief →';btn.style.background=''},3500);
+}
+</script>
+</body>
+</html>
